@@ -50,11 +50,10 @@ jobs:
           NOTIFY_MAIL_SUBJECT: ((notify-subject))
           PURGE_MAIL_SUBJECT: ((purge-subject))
           SMTP_HOST: ((smtp-host))
-          SMTP_USER: ((smtp-user))
-          SMTP_PASS: ((smtp-pass))
+          SMTP_USER: ((smtp-user-staging))
+          SMTP_PASS: ((smtp-pass-staging))
           SMTP_PORT: ((smtp-port))
-          SMTP_CERT: ((smtp-cert))
-          MAIL_SENDER: ((smtp-from))
+          MAIL_SENDER: ((smtp-from-staging))
           TIME_STARTS_AT: ((time-starts-at-staging))
           DRY_RUN: ((dry-run-staging))
           DISABLE_PURGE: ((disable-purge-staging))
@@ -80,6 +79,8 @@ jobs:
         image: general-task
         params:
           <<: *purge-params
+          SMTP_USER: ((smtp-user-production))
+          SMTP_PASS: ((smtp-pass-production))
           API_ADDRESS: ((prod-cf-api-url))
           CLIENT_ID: ((client-id-production))
           CLIENT_SECRET: ((client-secret-production))
