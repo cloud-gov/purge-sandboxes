@@ -2,8 +2,6 @@ package main
 
 import (
 	"bytes"
-	"crypto/tls"
-	"crypto/x509"
 	"html/template"
 
 	"gopkg.in/gomail.v2"
@@ -15,7 +13,6 @@ type SMTPOptions struct {
 	SMTPPort int    `env:"SMTP_PORT, default=587"`
 	SMTPUser string `env:"SMTP_USER, required"`
 	SMTPPass string `env:"SMTP_PASS, required"`
-	SMTPCert string `env:"SMTP_CERT"`
 }
 
 type mailer interface {
@@ -54,14 +51,6 @@ func (m *smtpMailer) sendMail(
 	}
 
 	d := gomail.NewDialer(opts.SMTPHost, opts.SMTPPort, opts.SMTPUser, opts.SMTPPass)
-	if opts.SMTPCert != "" {
-		pool := x509.NewCertPool()
-		pool.AppendCertsFromPEM([]byte(opts.SMTPCert))
-		d.TLSConfig = &tls.Config{
-			ServerName: opts.SMTPHost,
-			RootCAs:    pool,
-		}
-	}
 	s, err := d.Dial()
 	if err != nil {
 		return err
