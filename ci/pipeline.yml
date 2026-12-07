@@ -87,6 +87,7 @@ jobs:
           TIME_STARTS_AT: ((time-starts-at-production))
           DRY_RUN: ((dry-run-production))
           DISABLE_PURGE: ((disable-purge-production))
+          MAIL_SENDER: ((smtp-from-production))
     on_failure:
       put: slack
       params:
